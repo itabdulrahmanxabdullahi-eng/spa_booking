@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
@@ -7,7 +7,7 @@ from django.utils.dateparse import parse_date
 from django.utils import timezone
 import json
 import logging
-from .models import Booking, Service
+from .models import Booking, Service, Category
 
 # Initialize Daraja - Uses django-daraja package
 try:
@@ -103,3 +103,52 @@ def dashboard(request):
         'paid_bookings': paid_bookings,
     }
     return render(request, 'dashboard.html', context)
+
+def booking_form(request):
+    """Handle booking form GET and POST"""
+    if request.method == 'POST':
+        # Get form data
+        customer_name = request.POST.get('customer_name')
+        phone = request.POST.get('phone')
+        service_id = request.POST.get('service')
+        date = request.POST.get('date')
+        time_slot = request.POST.get('time_slot')
+        notes = request.POST.get('notes', '')
+        
+        try:
+            service = Service.objects.get(id=service_id)
+            
+            # Create booking
+            booking = Booking.objects.create(
+                customer_name=customer_name,
+                phone=phone,
+                service=service,
+                date=date,
+                time_slot=time_slot,
+                notes=notes,
+                paid=False
+            )
+            
+            # Redirect to payment page
+            return redirect('bookings:payment', booking_id=booking.id)
+        except Service.DoesNotExist:
+            from django.contrib import messages
+            messages.error(request, 'Invalid service selected.')
+        except Exception as e:
+            from django.contrib import messages
+            messages.error(request, f'Error creating booking: {str(e)}')
+    
+    # GET request - display form
+    categories = Category.objects.all()
+    context = {
+        'categories': categories,
+    }
+    return render(request, 'booking_form.html', context)
+
+def payment(request, booking_id):
+    """Display payment form for a booking"""
+    booking = get_object_or_404(Booking, id=booking_id)
+    context = {
+        'booking': booking,
+    }
+    return render(request, 'payment.html', context)

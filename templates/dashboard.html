@@ -167,6 +167,29 @@
             margin-top: 10px;
         }
         
+        .form-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+        
+        .form-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(31, 38, 135, 0.5);
+        }
+        
+        .form-btn:active {
+            transform: translateY(-1px);
+        }
+        
         @media (max-width: 768px) {
             h1 {
                 font-size: 2em;
@@ -250,7 +273,14 @@
                     </span>
                 </div>
             </div>
+            <button class="form-btn" onclick="openForm()">Form</button>
         </div>
     </div>
+    
+    <script>
+        function openForm() {
+            window.location.href = '/bookings/form/';
+        }
+    </script>
 </body>
 </html>
