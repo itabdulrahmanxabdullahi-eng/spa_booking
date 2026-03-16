@@ -1,0 +1,12 @@
+{
+  "pythonVersion": "3.14",
+  "pythonPlatform": "Windows",
+  "typeCheckingMode": "basic",
+  "includePath": ["./"],
+  "exclude": ["**/__pycache__", "**/node_modules"],
+  "venvPath": ".venv",
+  "defineConstant": {
+    "DEBUG": true
+  },
+  "extraPaths": ["."]
+}

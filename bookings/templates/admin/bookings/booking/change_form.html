@@ -1,0 +1,59 @@
+{% extends "admin/change_form.html" %}
+{% load static %}
+
+{% block admin_change_form_document_ready %}
+{{ block.super }}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+{% endblock %}
+
+{% block form_top %}
+<link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}">
+<div class="service-tree-container">
+  <h3 style="color: #333; margin-bottom: 20px;">🌟 Select Category & Service</h3>
+  <div class="tree-structure">
+    {% for cat in categories %}
+    <div class="category-node">
+      <button class="cat-btn" data-cat="{{ cat.id }}" style="background: {{ cat.color }};">
+        {{ cat.name }}
+      </button>
+      <div class="services-list" id="services-{{ cat.id }}"></div>
+    </div>
+    {% endfor %}
+  </div>
+  <button onclick="initiateMpesa()" class="mpesa-btn">💳 Pay with M-Pesa</button>
+</div>
+
+<script>
+$(document).ready(function() {
+  $('.cat-btn').click(function() {
+    var catId = $(this).data('cat');
+    $.get('/services/' + catId + '/', function(data) {
+      var servicesHtml = '';
+      $.each(data, function(i, svc) {
+        servicesHtml += `<button class="service-btn" data-svc="${svc.id}" data-price="${svc.price}">${svc.name} - KSh ${svc.price}</button>`;
+      });
+      $('#services-' + catId).html(servicesHtml).slideDown();
+    });
+  });
+
+  $(document).on('click', '.service-btn', function() {
+    var svcId = $(this).data('svc');
+    $('select[name="service"]').val(svcId).change();
+  });
+});
+
+function initiateMpesa() {
+  var phone = $('input[name="phone"]').val();
+  var amount = $('select[name="service"] option:selected').data('price') || 0;
+  if (!phone || !amount) return alert('Fill phone & select service!');
+  $.post('/mpesa/stk-push/', JSON.stringify({phone: phone.replace(/^\+?254/, '254'), amount: amount}), function(resp) {
+    alert('M-Pesa STK sent! Complete on phone.');
+  });
+}
+</script>
+{% endblock %}
+
+{% block after_field_sets %}
+<p><strong>Daily Total (Paid): </strong><span id="daily-total">{{ daily_total|default:"KSh 0" }}</span></p>
+<button class="notify-btn" onclick="window.location='/bookings/notify/'">🔔 Notify All Admins</button>
+{% endblock %}

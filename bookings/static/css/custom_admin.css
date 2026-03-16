@@ -1,0 +1,99 @@
+/* COLORFUL ADMIN CUSTOMIZATION */
+.service-tree-container {
+    margin: 20px 0;
+    padding: 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.tree-structure {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.category-node {
+    position: relative;
+}
+
+.cat-btn, .service-btn {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    margin: 8px 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cat-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.service-btn {
+    background: linear-gradient(45deg, #ffecd2 0%, #fcb69f 100%);
+    color: #333;
+    font-size: 14px;
+    margin-left: 20px;
+}
+
+.service-btn:hover {
+    background: linear-gradient(45deg, #fcb69f 0%, #ff8e8e 100%);
+    transform: translateX(10px);
+}
+
+.mpesa-btn {
+    background: linear-gradient(45deg, #00b894, #00cec9);
+    width: 100%;
+    padding: 20px;
+    font-size: 20px;
+    margin-top: 25px;
+    border-radius: 15px;
+}
+
+.mpesa-btn:hover {
+    box-shadow: 0 15px 35px rgba(0,184,148,0.5);
+    transform: translateY(-3px);
+}
+
+.notify-btn {
+    background: linear-gradient(45deg, #fdcb6e, #e17055);
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.services-list {
+    margin-left: 30px;
+    display: none;
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#daily-total {
+    font-size: 28px;
+    color: #00ff88;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0,255,136,0.5);
+}
+
+.spa-color { background: linear-gradient(45deg, #a8e6cf, #ffd93d) !important; }
+.salon-color { background: linear-gradient(45deg, #ff9ff3, #feca57) !important; }
+.barbershop-color { background: linear-gradient(45deg, #54a0ff, #5f27cd) !important; }

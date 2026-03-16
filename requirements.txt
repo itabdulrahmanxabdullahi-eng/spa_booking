@@ -1,0 +1,4 @@
+Django>=3.2
+python-daraja>=2.0.0
+# Alternative if using different daraja package:
+# daraja>=1.0.0
